@@ -6,7 +6,7 @@ This step belongs to [phase 1: engine](README.md).
 
 ## Tasks
 
-1. [ ] Write the project file format down in a new engine doc.
+1. [ ] Write the project file format down in a new doc in the engine folder.
 2. [ ] Save and load a project.
 3. [ ] Refuse a damaged file or a newer format with a clear error.
 
