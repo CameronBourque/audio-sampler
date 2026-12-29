@@ -2,9 +2,17 @@
 
 Cameron decides these. Each one has a recommendation and a point in the plan where the work needs an answer.
 
+## During phase 0
+
+**Does the ONNX model sound as good as the version we tested?** Compare them on the same songs before the cleanup test.
+The ONNX version works in 4-second pieces, and its page says that shorter pieces lower the quality.
+
 ## Before phase 1
 
 **Which layers matter most?** We recommend guitar and lead sounds first, and synths second.
+
+**How do we split the drums without Python?** We recommend trying to convert the drum model. If that fails, leave the
+drums as one layer in the first release.
 
 ## Before phase 2
 
@@ -15,9 +23,17 @@ Cameron decides these. Each one has a recommendation and a point in the plan whe
 **Which energy estimate wins inside a correction?** We recommend the solo passage first, then the overtone pattern. See
 [layer math](../engine/layer-math.md).
 
-## Before phase 4
+## Before phase 6
 
-**When do we build "Repeat a fix"?** We recommend phase 4. See [corrections](../product/corrections.md).
+**May we share the AI model?** Its weights have no stated license. See [tools](../engine/tools.md).
 
-**Is this a personal tool, or something to share?** We recommend personal through phase 3. That choice postpones the
-license and installer work.
+**Do we pay to sign the installers?** Windows and macOS warn people about unsigned programs. We recommend finding the
+current costs first.
+
+## Before phase 7
+
+**Do we support Pro Tools?** It needs the AAX format. We recommend leaving it out until its terms are clear.
+
+## After phase 6
+
+**Do we need an MCP server?** We recommend waiting for a need. See [commands](../architecture/commands.md).
