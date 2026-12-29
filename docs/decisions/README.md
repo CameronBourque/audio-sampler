@@ -14,10 +14,11 @@ This folder records what we chose and what is still open. Go up to [docs](../REA
 | [0005-command-layer.md](0005-command-layer.md) | Why every action is a command, and why there is no MCP server yet |
 | [0006-capabilities.md](0006-capabilities.md) | What the tool does, and why it does not change notes |
 | [0007-open-source.md](0007-open-source.md) | Why the tool is free and open source |
+| [0008-commits-and-releases.md](0008-commits-and-releases.md) | How we write commit messages and make releases |
 
 ## Add a decision
 
-1. Create a file with the next number, such as `0008-workspace-layout.md`.
+1. Create a file with the next number, such as `0009-workspace-layout.md`.
 2. State the decision in the first sentence, with the date.
 3. List each option you considered, with the reason it won or lost.
 4. Say what would make you change the decision.
