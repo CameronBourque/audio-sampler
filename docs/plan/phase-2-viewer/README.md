@@ -1,6 +1,6 @@
 # Phase 2: viewer
 
-Show and play the layers, so a person can find a miss.
+Build the app window that shows and plays the layers, so a person can find a miss.
 
 Go up to the [plan](../README.md).
 
@@ -8,7 +8,7 @@ This phase starts after the [prototype round](../prototype-round/README.md) has 
 
 ## Steps
 
-1. [Connect the interface](01-connect-the-interface.md)
+1. [Open the window](01-open-the-window.md)
 2. [Open a song](02-open-a-song.md)
 3. [Draw the picture](03-draw-the-picture.md)
 4. [Arrange the layers](04-arrange-the-layers.md)
