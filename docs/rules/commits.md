@@ -19,8 +19,7 @@ This command checks every commit that is not on `main` yet:
 python scripts/check_commit.py --range origin/main..HEAD
 ```
 
-The [commits workflow](../../.github/workflows/commits.yml) runs the same check on each pull request, and it checks the pull request title too. Like the docs
-workflow, it skips itself while the repository is private.
+The [commits workflow](../../.github/workflows/commits.yml) runs the same check on each pull request, and it checks the pull request title too.
 
 ## Checked by the script
 
@@ -51,6 +50,16 @@ part fits.
 
 Put `!` before the colon when old files or scripts stop working, such as `feat(core)!: rename the add-points command`.
 Say in the body what a person has to change. Command names and the project file format both count.
+
+## Merge a pull request
+
+Use **Rebase and merge**. It puts each commit on `main` once, so each `feat` and `fix` reaches the release notes once.
+
+- A squash merge keeps only the pull request title. The other changes are missing from the release notes.
+- A merge commit repeats the pull request title as an extra entry.
+
+If a commit repairs another commit in the same pull request, fold it into that commit. A `fix` is only for a problem
+that was already on `main`.
 
 ## Checked by a person
 
