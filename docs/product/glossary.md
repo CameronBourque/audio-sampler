@@ -18,3 +18,8 @@ Use these names in the docs, the code, and the interface.
 | Correction | One edit by the person that moves sound between layers |
 | Add-up rule | All layers added together equal the song |
 | Project file | The saved points, curves, and corrections for one song |
+| Command | A named action with exact values that changes or reads a project |
+| Core | The C++ library that the app, the plugin, and the command-line tool share |
+| Worker | The separate program that runs the AI models |
+| Host | The music program that opens the plugin |
+| Sample | A note, a hit, or a loop that the person cuts from a layer |
