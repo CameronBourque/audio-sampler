@@ -2,7 +2,7 @@
 
 Show the patterns as layers that a person can hear.
 
-This step belongs to [phase 5: split the synths](README.md).
+This step belongs to [phase 9: split the synths](README.md).
 
 ## Tasks
 

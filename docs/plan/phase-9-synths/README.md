@@ -1,4 +1,4 @@
-# Phase 5: split the synths
+# Phase 9: split the synths
 
 Suggest separate layers for the synths inside "other". Treat this phase as research that may not work.
 
