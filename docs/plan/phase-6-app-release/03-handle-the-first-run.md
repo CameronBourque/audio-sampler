@@ -1,8 +1,8 @@
 # Handle the first run
 
-Get the models onto a new PC.
+Get the models onto a new computer.
 
-This step belongs to [phase 6: share it](README.md).
+This step belongs to [phase 6: release the app](README.md).
 
 ## Tasks
 
