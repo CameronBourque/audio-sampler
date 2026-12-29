@@ -2,7 +2,7 @@
 
 Find out whether the method works before you build an interface for it.
 
-This step belongs to [phase 5: split the synths](README.md).
+This step belongs to [phase 9: split the synths](README.md).
 
 ## Tasks
 

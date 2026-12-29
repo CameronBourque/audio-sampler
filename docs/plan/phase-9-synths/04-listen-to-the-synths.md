@@ -2,7 +2,7 @@
 
 Judge the result on the song that needs it.
 
-This step belongs to [phase 5: split the synths](README.md).
+This step belongs to [phase 9: split the synths](README.md).
 
 ## Tasks
 
