@@ -2,7 +2,7 @@
 
 Apply one correction to every bar that plays the same part.
 
-This step belongs to [phase 4: teach and repeat](README.md).
+This step belongs to [phase 5: teach and repeat](README.md).
 
 ## Tasks
 

@@ -2,7 +2,7 @@
 
 Learn an instrument's tone from a stretch where it plays alone.
 
-This step belongs to [phase 4: teach and repeat](README.md).
+This step belongs to [phase 5: teach and repeat](README.md).
 
 ## Tasks
 

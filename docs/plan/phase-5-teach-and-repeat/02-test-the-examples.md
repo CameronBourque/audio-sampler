@@ -2,7 +2,7 @@
 
 Check that an example helps when the chords differ.
 
-This step belongs to [phase 4: teach and repeat](README.md).
+This step belongs to [phase 5: teach and repeat](README.md).
 
 ## Tasks
 

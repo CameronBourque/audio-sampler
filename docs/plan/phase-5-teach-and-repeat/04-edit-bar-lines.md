@@ -1,8 +1,8 @@
 # Edit bar lines
 
-Let a person correct the bars that the engine found.
+Let a person correct the bars that the core found.
 
-This step belongs to [phase 4: teach and repeat](README.md).
+This step belongs to [phase 5: teach and repeat](README.md).
 
 ## Tasks
 
