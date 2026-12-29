@@ -6,9 +6,9 @@ This step belongs to [phase 2: viewer](README.md).
 
 ## Tasks
 
-1. [ ] Choose or drop a song on the page.
+1. [ ] Choose or drop a song on the window.
 2. [ ] Show the progress of the split, with a cancel button.
-3. [ ] Show the engine's errors in plain words, with what to do next.
+3. [ ] Show each error in plain words, with what to do next.
 4. [ ] List recent projects.
 
 ## Done when
