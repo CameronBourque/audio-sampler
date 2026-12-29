@@ -29,6 +29,16 @@ first version.
 A 3-minute song would take about 13 minutes. Use the graphics card, run the split once per song, and save the result.
 [Tools](../engine/tools.md) has the speed measurements.
 
+## The ONNX model sounds worse
+
+The released tool needs a model that runs without Python. That version works in shorter pieces, which may lower the
+quality. Phase 0 compares it with the version we tested.
+
+## Hosts behave differently
+
+A plugin can work in one host and fail in another. Phase 0 opens a tiny test plugin in several hosts, and the app works
+without any host. See [hosts](../architecture/hosts.md).
+
 ## Unclear model license
 
-The license could block sharing or selling. Settle it in [phase 6](../plan/phase-6-sharing/README.md), before anyone else receives the tool.
+The license could block sharing. Settle it in [phase 6](../plan/phase-6-app-release/README.md), before anyone else receives the tool.

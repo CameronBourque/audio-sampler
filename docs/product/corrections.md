@@ -8,16 +8,16 @@ fade.wav miss.
 - **Move a sound** (phase 3). The person sends everything under a curve to another layer. An example is a guitar slide
   that ended up in the piano.
 - **Trim an ending** (phase 3). The person sets where a note stops and how long it fades.
-- **Teach by example** (phase 4). The person highlights a few seconds where the instrument plays alone.
-- **Repeat a fix** (phase 4, proposed). The software applies one correction to every bar that plays the same part.
+- **Teach by example** (phase 5). The person highlights a few seconds where the instrument plays alone.
+- **Repeat a fix** (phase 5). The software applies one correction to every bar that plays the same part.
 
-The original build plan did not give "Repeat a fix" a phase. We propose phase 4 because it needs working corrections and
-correct bar lines. It is also the plan's answer to too much hand work. See [open questions](../decisions/open-questions.md).
+"Repeat a fix" waits for phase 5 because it needs working corrections and correct bar lines. It is the plan's answer to
+too much hand work.
 
 ## Rules for every correction
 
 - A correction moves sound between layers. It never deletes sound.
-- The person can undo it.
+- Each correction is a [command](../architecture/commands.md), so the person can undo it.
 - The person can hear it alone, before and after.
 - The project file stores it, so the person can change it later.
 
