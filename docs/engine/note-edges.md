@@ -30,8 +30,8 @@ Phase 0 stops after three different approaches fail. We propose these three:
 1. **Expected fade-out.** Apply the rule above directly.
 2. **Sharing with a fade-out limit.** Use the [share formula](layer-math.md), and cap the guitar's estimated energy at the expected
    fade-out. Sound is divided instead of cut.
-3. **Echo pattern.** Measure how the guitar's echo dies away in a clean stretch. Use that pattern as the limit
-   instead of the note's own fade-out.
+3. **Echo pattern.** Measure how the guitar's echo dies away in a clean stretch. Use that pattern as the limit instead
+   of the note's own fade-out.
 
 Compare all three by ear and with the add-up check, even if the first one passes. The gentlest one that removes the
 stray sounds goes into phase 3.

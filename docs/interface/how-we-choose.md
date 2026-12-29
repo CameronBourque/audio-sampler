@@ -24,11 +24,11 @@ If two options each win on a different measure, combine them and try the combina
 | Time to find the miss on the picture | Under one minute, from phase 2 |
 | Time to fix the miss without help | Under five minutes, from phase 3 |
 | Wrong actions before the right one | Fewer is better |
-| Longest delay after a drag that still feels connected | None yet |
+| Longest delay after a drag that still feels connected | 100 ms, proposed in [speed](../architecture/speed.md) |
 | The option Cameron would use for a whole song | Preference, with the reason |
 
-The delay measurement becomes the speed target for phase 3. The original build plan says that sound updates "shortly
-after" a point moves, and nobody can test that wording.
+The delay measurement replaces the proposed speed target before phase 3. The original build plan says that sound updates
+"shortly after" a point moves, and nobody can test that wording.
 
 ## Limit of the method
 

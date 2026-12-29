@@ -1,17 +1,32 @@
 # Tools
 
-We propose a Python engine with a browser-style interface, both on the same PC. The audio models and math libraries are
-in Python. A web canvas suits a zoomable picture with points that a person drags.
+The released programs use C++ and JUCE. See [decision 0003](../decisions/0003-cpp-and-juce.md). Phase 0 uses Python, because its experiments are thrown away.
 
-| Part | Proposed tool | Notes |
+## Released programs
+
+| Part | Tool | Notes |
 | --- | --- | --- |
-| AI split | [audio-separator](https://github.com/nomadkaraoke/python-audio-separator) running BS-Roformer-SW | The package has an MIT license. The model file is about 700 MB. |
-| Drum split | MDX23C DrumSep, through audio-separator | Gives kick, snare, toms, hi-hat, ride, and crash. |
-| Signal math | NumPy and SciPy | Covers spectrograms, tracing, sharing, and fade-outs. |
-| Tempo and bars | librosa | The person can correct the bar lines. |
-| Interface | TypeScript with a canvas or WebGL picture | Talks to the engine through a small local FastAPI server. |
-| Playback | Web Audio | Needs solo, mute, looping, and instant before and after. |
-| Installer | Tauri or Electron | Choose in phase 6. |
+| App, plugin, and interface | JUCE | AGPLv3 for open source projects |
+| Build | CMake | Builds the core, the programs, the plugin, and the tests on every system |
+| AI split | [ONNX Runtime](https://onnxruntime.ai/docs/execution-providers/) | Can use different graphics cards on each system |
+| Signal math | C++ with a Fourier transform library | Choose the library in phase 1. |
+| Drum split | Not settled | See [open questions](../decisions/open-questions.md). |
+
+## Phase 0 experiments
+
+| Part | Tool | Notes |
+| --- | --- | --- |
+| AI split | [audio-separator](https://github.com/nomadkaraoke/python-audio-separator) with BS-Roformer-SW | MIT package, model file of about 700 MB |
+| Drum split | MDX23C DrumSep, through audio-separator | Kick, snare, toms, hi-hat, ride, and crash |
+| Signal math | NumPy and SciPy | Spectrograms, sharing, and fade-outs |
+
+## The ONNX model
+
+The [six-part ONNX model](https://huggingface.co/elicwhite/bs-roformer-sw-6stem-onnx) has the same parts as the version we tested. Its page gives these facts:
+
+- The smaller file is 336 MB, and the full file is 669 MB.
+- It works on 4-second pieces. Shorter pieces are faster but lower the quality.
+- The program around it computes the spectrogram and turns the result back into sound.
 
 ## Development PC
 
@@ -22,24 +37,19 @@ Checked on 2026-12-29:
 | Graphics card | NVIDIA GeForce RTX 2060 SUPER, 8 GB |
 | Processor | Intel Core i7-9700K, 8 cores |
 | Memory | 16 GB |
-| Python | 3.13 is the default |
-| Node.js | 26.12.0 |
+| Python | `python` runs 3.8, and `py -3.13` runs 3.13 |
 
-audio-separator supports NVIDIA cards directly. Nobody has checked yet that it installs on Python 3.13, or that the
-model fits in 8 GB. Check both at the start of phase 0.
+Nobody has checked yet that audio-separator installs, or that the model fits in 8 GB. Phase 0 checks both.
 
-## Speed
+## Split speed
 
 The AI split took about 4.4 times the length of the audio on a 4-core cloud computer with no graphics card. A 3-minute
 song would take about 13 minutes at that rate. Speed on the RTX 2060 SUPER is not measured.
 
-On AMD and Intel graphics cards, this type of model runs on the processor by default.
-
 ## Model license
 
-The license of BS-Roformer-SW is unresolved. [One converted copy](https://huggingface.co/studio409/BSRoformer-SW-6Stem-GGUF) is labelled MIT, but it is
-an unofficial conversion. Nobody has confirmed the original author's terms.
+The rights to BS-Roformer-SW are unresolved. The ONNX page labels its files MIT, but it says that the weights were first
+shared without a stated license.
 
-The open question matters little for personal use. Settle it before you share or sell the tool.
-The fallback is a [four-part model](https://huggingface.co/silverdaw/bs-roformer-rhythm-onnx)
-with a clearer MIT history, but it has no guitar or piano part.
+Settle the rights before you share the tool. The fallback is a [four-part model](https://huggingface.co/silverdaw/bs-roformer-rhythm-onnx) with a clearer MIT history, but it has no
+guitar or piano part.
