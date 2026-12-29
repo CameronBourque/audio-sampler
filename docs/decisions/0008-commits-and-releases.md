@@ -16,8 +16,8 @@ the next version number and the release notes. A merge of it creates the tag and
 
 ## How we use it
 
-- Merge pull requests with a merge commit, because each task is one commit. Release-please supports merge commits,
-  although it recommends squash merges.
+- Merge pull requests with a rebase merge, because each task is one commit. In a test on 2026-12-29, release-please lost
+  the commits of a squash merge. It also listed the pull request title of a merge commit as an extra change.
 - Versions start at 0.1.0. Before 1.0.0, a breaking change raises the minor number.
 - Release-please does not build installers. The same workflow builds them after it creates a release.
 
