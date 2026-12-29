@@ -20,7 +20,15 @@ python -m unittest discover scripts
 
 Tell the user if you could not run them, or if a check still fails.
 
-When a task is done, check its box in the step file in the same commit.
+## When you commit
+
+Follow [the commit rules](docs/rules/commits.md). Run this command once in each clone to check every message:
+
+```shell
+git config core.hooksPath .githooks
+```
+
+Do not skip the hook. When a task is done, check its box in the step file in the same commit.
 
 ## Keep out of Git
 
