@@ -1,17 +1,18 @@
-# Phase 4: teach and repeat
+# Phase 5: teach and repeat
 
 Reduce hand work by learning from a solo passage and by repeating a fix.
 
 Go up to the [plan](../README.md).
 
-Review the order of phases 4 to 6 before you start. "Repeat a fix" is in this phase as a [proposal](../../decisions/open-questions.md).
+The second half of this phase needs bar lines, so the core finds the tempo here.
 
 ## Steps
 
 1. [Teach by example](01-teach-by-example.md)
 2. [Test the examples](02-test-the-examples.md)
-3. [Edit bar lines](03-edit-bar-lines.md)
-4. [Repeat a fix](04-repeat-a-fix.md)
+3. [Find the tempo and bars](03-find-tempo-and-bars.md)
+4. [Edit bar lines](04-edit-bar-lines.md)
+5. [Repeat a fix](05-repeat-a-fix.md)
 
 ## Done when
 
