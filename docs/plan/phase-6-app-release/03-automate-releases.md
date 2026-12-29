@@ -7,7 +7,7 @@ This step belongs to [phase 6: release the app](README.md).
 ## Tasks
 
 1. [ ] Keep the version in `version.txt`, and read it from CMake.
-2. [ ] Add the release-please workflow, starting at version 0.1.0.
+2. [ ] Add the release-please workflow, signed in as the release GitHub App, starting at version 0.1.0.
 3. [ ] Build the three packages in that workflow after it creates a release.
 4. [ ] Attach the packages and their checksums to the release.
 

@@ -24,7 +24,8 @@ the next version number and the release notes. A merge of it creates the tag and
 ## Costs we accept
 
 - A wrong commit type gives a wrong version or a missing release note.
-- GitHub needs a setting that lets Actions create pull requests.
+- The workflow signs in as a GitHub App. Cameron has to install the app on this repository, and add its client ID and
+  private key. In return, the other workflows also run on release pull requests.
 
 ## When to change it
 
