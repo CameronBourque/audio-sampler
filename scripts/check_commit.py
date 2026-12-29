@@ -1,11 +1,16 @@
-"""Check one commit message against docs/rules/commits.md.
+"""Check commit messages against docs/rules/commits.md.
 
-Usage: python scripts/check_commit.py MESSAGE_FILE
+Usage:
+  python scripts/check_commit.py MESSAGE_FILE           one message, for the commit-msg hook
+  python scripts/check_commit.py --range MAIN..BRANCH   every commit in a Git range
+  python scripts/check_commit.py --title TEXT           a pull request title
 
-The commit-msg hook in .githooks runs this script. Exit code 1 means a rule failed.
+Exit code 1 means a rule failed.
 """
 
+import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -39,13 +44,37 @@ def check(message):
     return problems
 
 
+def read_range(commits, folder=None):
+    """Return a list of (short commit ID, message) for a Git range."""
+    # %x00 separates the commits, because a message can hold any other character.
+    log = subprocess.run(["git", "log", "--reverse", "--format=%h%n%B%x00", commits, "--"],
+                         cwd=folder, check=True, stdout=subprocess.PIPE).stdout.decode("utf-8")
+    entries = [entry.lstrip("\n") for entry in log.split("\0")]
+    return [tuple(entry.split("\n", 1)) for entry in entries if entry]
+
+
 def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    problems = check(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    for rule, explanation in problems:
-        print(f"{rule}: {explanation}", file=sys.stderr)
-    return 1 if problems else 0
+    parser = argparse.ArgumentParser(description="Check commit messages against docs/rules/commits.md.")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("file", nargs="?", help="a file that holds one message")
+    source.add_argument("--range", help="a Git range, such as origin/main..HEAD")
+    source.add_argument("--title", help="a pull request title")
+    args = parser.parse_args()
+    if args.range:
+        messages = read_range(args.range)
+    elif args.title is not None:
+        messages = [("title", args.title)]
+    else:
+        messages = [("message", Path(args.file).read_text(encoding="utf-8"))]
+    failed = 0
+    for name, message in messages:
+        problems = check(message)
+        failed += bool(problems)
+        for rule, explanation in problems:
+            print(f"{name}: {rule}: {explanation}", file=sys.stderr)
+    if args.range:
+        print(f"{len(messages)} commits, {failed} with problems.")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

@@ -24,8 +24,6 @@ the next version number and the release notes. A merge of it creates the tag and
 ## Costs we accept
 
 - A wrong commit type gives a wrong version or a missing release note.
-- The commits before this decision do not follow the format. We leave them as they are, because the release history
-  starts later.
 - GitHub needs a setting that lets Actions create pull requests.
 
 ## When to change it
