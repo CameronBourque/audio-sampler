@@ -28,7 +28,10 @@ Follow [the commit rules](docs/rules/commits.md). Run this command once in each 
 git config core.hooksPath .githooks
 ```
 
-Do not skip the hook. When a task is done, check its box in the step file in the same commit.
+Do not skip the hook.
+Give each pull request a title in the same format.
+
+When a task is done, check its box in the step file in the same commit.
 
 ## Keep out of Git
 

@@ -1,0 +1,35 @@
+name: Commits
+
+on:
+  pull_request:
+    # "edited" runs the check again when someone changes the title.
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Skipped while the repository is private, so it uses no Actions minutes.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The check needs every commit in the pull request.
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Check the pull request title
+        if: ${{ !cancelled() }}
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: python scripts/check_commit.py --title "$TITLE"
+      - name: Check every commit message
+        if: ${{ !cancelled() }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/check_commit.py --range "$BASE..$HEAD"

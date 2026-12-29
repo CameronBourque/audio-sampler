@@ -11,7 +11,18 @@ Run this command once in each clone. Git then checks every new message:
 git config core.hooksPath .githooks
 ```
 
-## Checked by the hook
+## Check a whole branch
+
+This command checks every commit that is not on `main` yet:
+
+```shell
+python scripts/check_commit.py --range origin/main..HEAD
+```
+
+The [commits workflow](../../.github/workflows/commits.yml) runs the same check on each pull request, and it checks the pull request title too. Like the docs
+workflow, it skips itself while the repository is private.
+
+## Checked by the script
 
 - `commit-type` Write the title as `type: summary` or `type(scope): summary`, with a type from the table below.
 - `commit-length` Use at most 72 characters in the title.

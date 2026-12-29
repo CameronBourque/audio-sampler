@@ -3,9 +3,11 @@
 Usage: python -m unittest discover scripts
 """
 
+import subprocess
+import tempfile
 import unittest
 
-from check_commit import RULES, check
+from check_commit import RULES, check, read_range
 
 GOOD = (
     "feat: split a song into layers",
@@ -36,6 +38,19 @@ class CheckCommitTest(unittest.TestCase):
             for message in messages:
                 with self.subTest(rule=rule, message=message):
                     self.assertIn(rule, [found for found, _ in check(message)])
+
+    def test_a_range_returns_every_message(self):
+        messages = ["feat: add one\n\nThe body has\n\ntwo parts.", "Not standard"]
+        with tempfile.TemporaryDirectory() as folder:
+            def git(*args):
+                subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
+                                "-c", "commit.gpgsign=false", *args],
+                               cwd=folder, check=True, stdout=subprocess.PIPE)
+            git("init", "-q")
+            for message in ["chore: start", *messages]:
+                git("commit", "-q", "--allow-empty", "-m", message)
+            found = [message.strip() for _, message in read_range("HEAD~2..HEAD", folder)]
+        self.assertEqual(found, messages)
 
 
 if __name__ == "__main__":
