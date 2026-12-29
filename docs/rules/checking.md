@@ -20,8 +20,7 @@ the rule name to find what it asks for.
 
 ## On GitHub
 
-The [docs workflow](../../.github/workflows/docs.yml) runs both commands on each pull request and on `main`. It skips itself while the repository is
-private, and it starts to run when the repository is public. Until then, only a local run finds a problem. [AGENTS.md](../../AGENTS.md)
+The [docs workflow](../../.github/workflows/docs.yml) runs both commands on each pull request and on `main`. A local run finds a problem sooner. [AGENTS.md](../../AGENTS.md)
 tells agents to do that run after every change.
 
 ## Work without a network

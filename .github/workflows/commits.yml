@@ -10,8 +10,8 @@ permissions:
 
 jobs:
   check:
-    # Skipped while the repository is private, so it uses no Actions minutes.
-    if: ${{ !github.event.repository.private }}
+    # The main ruleset requires this check by name.
+    name: Check commits
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
