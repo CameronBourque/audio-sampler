@@ -2,7 +2,7 @@
 
 Tell a person what went wrong and what to do.
 
-This step belongs to [phase 6: share it](README.md).
+This step belongs to [phase 6: release the app](README.md).
 
 ## Tasks
 
