@@ -84,6 +84,6 @@ def parse(path, name):
 
 
 def load_docs(root):
-    """Read the root README.md and every Markdown file in docs/."""
-    paths = [root / "README.md", *sorted((root / "docs").rglob("*.md"))]
+    """Read README.md, AGENTS.md, and every Markdown file in docs/."""
+    paths = [root / "README.md", root / "AGENTS.md", *sorted((root / "docs").rglob("*.md"))]
     return [parse(p, p.relative_to(root).as_posix()) for p in paths if p.exists()]

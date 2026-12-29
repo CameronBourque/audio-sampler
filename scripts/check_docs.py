@@ -1,4 +1,4 @@
-"""Check README.md and docs/ against the rules in docs/rules.
+"""Check README.md, AGENTS.md, and docs/ against the rules in docs/rules.
 
 Usage: python scripts/check_docs.py [--offline]
 
