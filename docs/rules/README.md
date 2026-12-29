@@ -15,4 +15,5 @@ check has no named rule here.
 | [links.md](links.md) | Rules for links between files and to web pages |
 | [wording.md](wording.md) | Rules from the unslop and technical-writing skills |
 | [plan-steps.md](plan-steps.md) | Rules for phase folders, step files, and tasks |
+| [commits.md](commits.md) | The format of commit messages, and how to turn on its check |
 | [facts.md](facts.md) | Rules that a person has to check |

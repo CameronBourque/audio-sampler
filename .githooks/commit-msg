@@ -1,0 +1,10 @@
+#!/bin/sh
+# Check the commit message against docs/rules/commits.md.
+# Try each name, because "python3" can be an empty shortcut on Windows.
+for python in python3 python; do
+	if "$python" -c "" >/dev/null 2>&1; then
+		exec "$python" scripts/check_commit.py "$1"
+	fi
+done
+echo "commit-msg: Python was not found, so the message was not checked." >&2
+exit 1

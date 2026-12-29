@@ -10,6 +10,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
+import check_commit
 from check_docs import check
 from doc_rules import limits, links, plan, prose, structure
 
@@ -130,7 +131,7 @@ class CheckDocsTest(unittest.TestCase):
         documented = set()
         for path in (REPOSITORY / "docs" / "rules").glob("*.md"):
             documented |= set(re.findall(r"^- `([a-z-]+)` [A-Z]", path.read_text(encoding="utf-8"), re.M))
-        self.assertEqual(documented, ALL_RULES)
+        self.assertEqual(documented, ALL_RULES | set(check_commit.RULES))
 
 
 if __name__ == "__main__":
