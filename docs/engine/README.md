@@ -1,6 +1,6 @@
 # Engine
 
-This folder explains how the software splits, traces, and moves sound. Go up to [docs](../README.md).
+This folder explains how the core splits, traces, and moves sound. Go up to [docs](../README.md).
 
 Read [pipeline.md](pipeline.md) first. It lists the eight stages and links to the detail for each.
 
