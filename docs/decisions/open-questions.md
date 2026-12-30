@@ -14,6 +14,9 @@ The ONNX version works in 4-second pieces, and its page says that shorter pieces
 **How do we split the drums without Python?** We recommend trying to convert the drum model. If that fails, leave the
 drums as one layer in the first release.
 
+**Which C++ version and code style do we use?** We recommend C++20 and the JUCE style, because our code sits next to
+JUCE code. The [code standards step](../plan/phase-1-engine/02-set-the-code-standards.md) needs the answer.
+
 ## Before phase 2
 
 **Which layout, and which way to find and fix a miss?** The [prototype round](../plan/prototype-round/README.md) answers these three questions.

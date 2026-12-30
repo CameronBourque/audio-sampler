@@ -9,18 +9,19 @@ This phase builds stages 1, 2, 3, and 8 of the [pipeline](../../engine/pipeline.
 ## Steps
 
 1. [Start the core](01-start-the-core.md)
-2. [Add the command list](02-add-the-command-list.md)
-3. [Load a song](03-load-a-song.md)
-4. [Run the worker](04-run-the-worker.md)
-5. [Split into layers](05-split-into-layers.md)
-6. [Choose the processor](06-choose-the-processor.md)
-7. [Split the drums](07-split-the-drums.md)
-8. [Make the pictures](08-make-the-pictures.md)
-9. [Save the project](09-save-the-project.md)
-10. [Export the layers](10-export-the-layers.md)
-11. [Measure a layer](11-measure-a-layer.md)
-12. [Score the results](12-score-the-results.md)
-13. [Run ten songs](13-run-ten-songs.md)
+2. [Set the code standards](02-set-the-code-standards.md)
+3. [Add the command list](03-add-the-command-list.md)
+4. [Load a song](04-load-a-song.md)
+5. [Run the worker](05-run-the-worker.md)
+6. [Split into layers](06-split-into-layers.md)
+7. [Choose the processor](07-choose-the-processor.md)
+8. [Split the drums](08-split-the-drums.md)
+9. [Make the pictures](09-make-the-pictures.md)
+10. [Save the project](10-save-the-project.md)
+11. [Export the layers](11-export-the-layers.md)
+12. [Measure a layer](12-measure-a-layer.md)
+13. [Score the results](13-score-the-results.md)
+14. [Run ten songs](14-run-ten-songs.md)
 
 ## Done when
 
