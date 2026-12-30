@@ -17,7 +17,7 @@ in [decision 0003](../decisions/0003-cpp-and-juce.md) and [decision 0004](../dec
 
 - Only the core changes a project. Every change goes through a command.
 - The core never waits for the worker. It shows progress and stays usable.
-- The audio thread never reads files, waits, or runs a command.
+- The audio thread never reads files, waits, allocates memory, or runs a command.
 - If the worker crashes, the app or host keeps running, and the person can start the split again.
 
 ## Why the worker is separate
